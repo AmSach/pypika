@@ -566,6 +566,17 @@ class PostgreSQLQueryBuilder(QueryBuilder):
 
         return for_update
 
+    @builder
+    def returning(self, *terms: Any) -> None:
+        for term in terms:
+            self._returns.append(term)
+
+    def _force_index_sql(self, **kwargs: Any) -> str:
+        return ""
+
+    def _use_index_sql(self, **kwargs: Any) -> str:
+        return ""
+
     def _on_conflict_action_sql(self, **kwargs: Any) -> str:
         if self._on_conflict_do_nothing:
             return " DO NOTHING"
